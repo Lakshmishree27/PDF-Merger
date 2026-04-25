@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro PDF Tools | Merge & Split PDFs Instantly</title>
+    <meta name="description"
+        content="A professional, client-side browser tool for merging and splitting PDF files securely.">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
+                Pro PDF Tools
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <div class="nav-pills d-flex bg-white bg-opacity-25 rounded-pill p-1" id="tool-switcher">
+                    <button class="btn btn-sm btn-light rounded-pill px-3 fw-medium active" id="btn-merge-view"
+                        onclick="switchView('merge')">Merge</button>
+                    <button class="btn btn-sm btn-transparent text-white rounded-pill px-3 fw-medium"
+                        id="btn-split-view" onclick="switchView('split')">Split</button>
+                </div>
+                <button
+                    class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center"
+                    id="theme-toggle" aria-label="Toggle Dark Mode" style="width: 40px; height: 40px;">
+                    <i class="bi bi-moon-fill" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-5 fade-in">
+
+        <!-- Alerts Container -->
+        <div id="alerts-container"></div>
+
+        <!-- Tool View: MERGE -->
+        <section id="view-merge" class="tool-view active-view">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-gradient">Merge PDF Files</h1>
+                <p class="lead text-muted">Combine multiple PDFs into a single document in seconds. Reorder files by
+                    dragging them.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-body p-5">
+
+                            <!-- Drag & Drop Zone -->
+                            <div class="drop-zone rounded-4 p-5 text-center mb-4 transition-all" id="merge-drop-zone">
+                                <i class="bi bi-cloud-arrow-up display-1 text-primary mb-3"></i>
+                                <h4 class="fw-semibold">Drag & Drop PDFs here</h4>
+                                <p class="text-muted mb-4">or click to browse files</p>
+                                <input type="file" id="merge-file-input" multiple accept="application/pdf"
+                                    class="d-none">
+                                <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm"
+                                    onclick="document.getElementById('merge-file-input').click()">
+                                    Select Files
+                                </button>
+                                <div class="mt-3 small text-muted">Max file size: 50MB per file</div>
+                            </div>
+
+                            <!-- File List -->
+                            <div class="file-list-container d-none" id="merge-list-container">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="m-0 fw-semibold">Selected Files</h5>
+                                    <button class="btn btn-sm btn-outline-danger rounded-pill"
+                                        onclick="clearMergeFiles()">Clear All</button>
+                                </div>
+                                <ul class="list-group sortable-list mb-4 shadow-sm rounded-3" id="merge-file-list">
+                                    <!-- List items will be generated via JS -->
+                                </ul>
+
+                                <!-- Action Button -->
+                                <div class="d-grid gap-2">
+                                    <button
+                                        class="btn btn-success btn-lg rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+                                        id="btn-merge-action" onclick="processMerge()">
+                                        <i class="bi bi-files"></i> Merge PDFs Now
+                                    </button>
+                                </div>
+
+                                <!-- Progress -->
+                                <div class="progress mt-3 d-none rounded-pill" style="height: 10px;"
+                                    id="merge-progress-container">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                        id="merge-progress-bar" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool View: SPLIT -->
+        <section id="view-split" class="tool-view d-none">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-gradient">Split PDF File</h1>
+                <p class="lead text-muted">Extract specific pages or separate a PDF into multiple files quickly.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-body p-5">
+
+                            <!-- Drag & Drop Zone -->
+                            <div class="drop-zone rounded-4 p-5 text-center mb-4 transition-all" id="split-drop-zone">
+                                <i class="bi bi-file-earmark-break display-1 text-primary mb-3"></i>
+                                <h4 class="fw-semibold">Upload a PDF to split</h4>
+                                <input type="file" id="split-file-input" accept="application/pdf" class="d-none">
+                                <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm mt-3"
+                                    onclick="document.getElementById('split-file-input').click()">
+                                    Select File
+                                </button>
+                            </div>
+
+                            <!-- Split Options -->
+                            <div class="split-options-container d-none" id="split-options-container">
+
+                                <!-- Selected File Info -->
+                                <div class="card bg-light border-0 rounded-3 mb-4">
+                                    <div class="card-body d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-3 text-truncate">
+                                            <i class="bi bi-file-pdf-fill text-danger fs-3"></i>
+                                            <div class="text-truncate">
+                                                <h6 class="mb-0 fw-semibold text-truncate" id="split-filename">
+                                                    filename.pdf</h6>
+                                                <small class="text-muted" id="split-file-meta">0 Pages • 0 MB</small>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-secondary rounded-circle"
+                                            onclick="clearSplitFile()" title="Remove file">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Range Input -->
+                                <div class="mb-4">
+                                    <label for="split-ranges" class="form-label fw-semibold">Pages to Extract</label>
+                                    <div class="input-group input-group-lg shadow-sm">
+                                        <span class="input-group-text bg-white"><i
+                                                class="bi bi-input-cursor-text"></i></span>
+                                        <input type="text" class="form-control" id="split-ranges"
+                                            placeholder="e.g., 1-3, 5, 8-10" aria-describedby="splitHelp">
+                                    </div>
+                                    <div id="splitHelp" class="form-text mt-2">
+                                        Enter page numbers and/or ranges separated by commas. Leave blank to extract all
+                                        pages into separate files.
+                                    </div>
+                                </div>
+
+                                <!-- Action Button -->
+                                <div class="d-grid gap-2">
+                                    <button
+                                        class="btn btn-success btn-lg rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+                                        id="btn-split-action" onclick="processSplit()">
+                                        <i class="bi bi-scissors"></i> Split PDF
+                                    </button>
+                                </div>
+
+                                <!-- Progress -->
+                                <div class="progress mt-3 d-none rounded-pill" style="height: 10px;"
+                                    id="split-progress-container">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                        id="split-progress-bar" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-4 text-center text-muted small">
+        <div class="container">
+            <p class="mb-0">All processing is done locally in your browser. Your files are safe and never uploaded to a
+                server.</p>
+            <p class="mt-1">&copy; 2026 Pro PDF Tools.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- pdf-lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <!-- JSZip for splitting to multiple files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- SortableJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+    <!-- Custom Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>

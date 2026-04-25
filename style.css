@@ -1,0 +1,145 @@
+/* Custom Styles for Pro PDF Tools */
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-bs-theme="dark"] body {
+    background-color: #121212;
+}
+
+/* Typography Enhancements */
+.text-gradient {
+    background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+[data-bs-theme="dark"] .text-gradient {
+    background: linear-gradient(90deg, #6ea8fe, #3dd5f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar */
+.glass-nav {
+    background: rgba(13, 110, 253, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+[data-bs-theme="dark"] .glass-nav {
+    background: rgba(33, 37, 41, 0.95) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Tool View Transitions */
+.tool-view {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.tool-view.active-view {
+    display: block;
+    opacity: 1;
+}
+
+/* Drag and Drop Zone */
+.drop-zone {
+    border: 2px dashed #0d6efd;
+    background-color: rgba(13, 110, 253, 0.03);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    background-color: rgba(13, 110, 253, 0.1);
+    border-color: #0b5ed7;
+    transform: scale(1.02);
+}
+
+[data-bs-theme="dark"] .drop-zone {
+    border-color: #3d8bfd;
+    background-color: rgba(61, 139, 253, 0.05);
+}
+
+[data-bs-theme="dark"] .drop-zone:hover, [data-bs-theme="dark"] .drop-zone.dragover {
+    background-color: rgba(61, 139, 253, 0.15);
+    border-color: #6ea8fe;
+}
+
+/* Sortable List */
+.sortable-list .list-group-item {
+    cursor: grab;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.sortable-list .list-group-item:hover {
+    border-left-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.02);
+}
+
+.sortable-list .list-group-item:active {
+    cursor: grabbing;
+}
+
+.sortable-ghost {
+    opacity: 0.4;
+    background-color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .sortable-ghost {
+    background-color: #2b3035 !important;
+}
+
+.sortable-drag {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    transform: scale(1.02);
+    z-index: 1000;
+}
+
+/* Utilities */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards Dark Mode */
+[data-bs-theme="dark"] .card {
+    background-color: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2b3035 !important;
+}
+
+/* Inputs */
+[data-bs-theme="dark"] .form-control {
+    background-color: #2b3035;
+    border-color: #495057;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #2b3035;
+    color: #e9ecef;
+}
+
+[data-bs-theme="dark"] .input-group-text {
+    background-color: #1e1e1e !important;
+    border-color: #495057;
+    color: #e9ecef;
+}
